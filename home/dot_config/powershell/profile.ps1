@@ -1,3 +1,7 @@
+if (Get-Command mise -ErrorAction SilentlyContinue) {
+    mise activate pwsh | Out-String | Invoke-Expression
+}
+
 # Everything below is Windows-only.
 if (-not $IsWindows) { return }
 
