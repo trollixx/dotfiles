@@ -12,6 +12,19 @@
 	ff = only
 [push]
 	autoSetupRemote = true
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = -version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	mnemonicPrefix = true
+[diff "lockb"]
+	textconv = bun
+	binary = true
 [advice]
 	skippedCherryPicks = false
 [alias]
@@ -39,9 +52,6 @@
 	# GitHub when port 22 is blocked
 	gh-443 = "!f() { git -c url.ssh://git@ssh.github.com:443/.insteadOf=git@github.com: \"$@\"; }; f"
 	gh-https = "!f() { git -c url.https://github.com/.insteadOf=git@github.com: \"$@\"; }; f"
-[diff "lockb"]
-	textconv = bun
-	binary = true
 [gui]
 	fontdiff = -family \"Google Sans Code\" -size 10 -weight normal -slant roman -underline 0 -overstrike 0
 	encoding = utf-8
