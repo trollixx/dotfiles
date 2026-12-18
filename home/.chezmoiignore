@@ -5,3 +5,8 @@
 AppData/
 .chezmoiscripts/windows/**
 {{- end }}
+
+{{- if not (lookPath "pwsh") }}
+.config/powershell/
+.chezmoiscripts/windows/pwsh-profile-loader.ps1
+{{- end }}
