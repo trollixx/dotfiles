@@ -14,7 +14,7 @@
 {{- $s = setValueAtPath "copyFormatting" "none" $s -}}
 {{- $s = setValueAtPath "copyOnSelect" false $s -}}
 {{- $s = setValueAtPath "windowingBehavior" "useAnyExisting" $s -}}
-{{- $s = setValueAtPath "firstWindowPreference" "persistedWindowLayout" $s -}}
+{{- $s = setValueAtPath "firstWindowPreference" "persistedLayoutAndContent" $s -}}
 {{- $s = setValueAtPath "newTabPosition" "afterCurrentTab" $s -}}
 {{- $s = setValueAtPath "disabledProfileSources" (list "Windows.Terminal.VisualStudio" "Windows.Terminal.Azure") $s -}}
 {{- $s = setValueAtPath "defaultProfile" (ternary $nu $pwsh $hasNu) $s -}}
