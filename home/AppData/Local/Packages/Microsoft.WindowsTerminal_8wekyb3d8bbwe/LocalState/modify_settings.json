@@ -74,17 +74,36 @@
 {{- $keys := list -}}
 {{- range $keybindings }}{{ $keys = append $keys .keys }}{{ end -}}
 
+{{- /* Terminal saves both lists in its own order, so replace entries in place and append only missing ones. */ -}}
+{{- $actionById := dict -}}
+{{- range $actions }}{{ $_ := set $actionById .id . }}{{ end -}}
 {{- $merged := list -}}
+{{- $done := list -}}
 {{- range (get $s "actions" | default (list)) -}}
-{{-   if not (has (get . "id") $ids) }}{{ $merged = append $merged . }}{{ end -}}
+{{-   $id := get . "id" -}}
+{{-   if hasKey $actionById $id -}}
+{{-     if not (has $id $done) }}{{ $merged = append $merged (get $actionById $id) }}{{ $done = append $done $id }}{{ end -}}
+{{-   else -}}
+{{-     $merged = append $merged . -}}
+{{-   end -}}
 {{- end -}}
-{{- $s = set $s "actions" (concat $merged $actions) -}}
+{{- range $actions }}{{ if not (has .id $done) }}{{ $merged = append $merged . }}{{ end }}{{ end -}}
+{{- $s = set $s "actions" $merged -}}
 
+{{- $keyById := dict -}}
+{{- range $keybindings }}{{ $_ := set $keyById .id . }}{{ end -}}
 {{- $merged = list -}}
+{{- $done = list -}}
 {{- range (get $s "keybindings" | default (list)) -}}
-{{-   if not (or (has (get . "id") $ids) (has (get . "keys") $keys)) }}{{ $merged = append $merged . }}{{ end -}}
+{{-   $id := get . "id" -}}
+{{-   if hasKey $keyById $id -}}
+{{-     if not (has $id $done) }}{{ $merged = append $merged (get $keyById $id) }}{{ $done = append $done $id }}{{ end -}}
+{{-   else if not (or (has $id $ids) (has (get . "keys") $keys)) -}}
+{{-     $merged = append $merged . -}}
+{{-   end -}}
 {{- end -}}
-{{- $s = set $s "keybindings" (concat $merged $keybindings) -}}
+{{- range $keybindings }}{{ if not (has .id $done) }}{{ $merged = append $merged . }}{{ end }}{{ end -}}
+{{- $s = set $s "keybindings" $merged -}}
 
 {{- /* New-tab menu: shells first, admin and legacy shells in folders. "icon": null matches how Terminal saves entries. */ -}}
 {{- $menu := list -}}
