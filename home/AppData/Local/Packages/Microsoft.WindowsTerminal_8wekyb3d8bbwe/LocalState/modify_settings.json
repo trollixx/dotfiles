@@ -105,7 +105,7 @@
 {{- range $keybindings }}{{ if not (has .id $done) }}{{ $merged = append $merged . }}{{ end }}{{ end -}}
 {{- $s = set $s "keybindings" $merged -}}
 
-{{- /* New-tab menu: shells first, admin and legacy shells in folders. "icon": null matches how Terminal saves entries. */ -}}
+{{- /* New-tab menu: shells first, admin and older shells in folders. "icon": null matches how Terminal saves entries. */ -}}
 {{- $menu := list -}}
 {{- if $hasNu }}{{ $menu = append $menu (dict "type" "profile" "profile" $nu "icon" nil) }}{{ end -}}
 {{- $menu = append $menu (dict "type" "profile" "profile" $pwsh "icon" nil) -}}
@@ -116,8 +116,8 @@
 {{- if $hasNu }}{{ $admin = append $admin (dict "type" "action" "id" "User.newTab.NushellAdmin" "icon" nil) }}{{ end -}}
 {{- $admin = append $admin (dict "type" "action" "id" "User.newTab.PowerShellCoreAdmin" "icon" nil) -}}
 {{- $menu = append $menu (dict "type" "folder" "name" "Admin" "inline" "never" "allowEmpty" false "icon" nil "entries" $admin) -}}
-{{- $legacy := list (dict "type" "profile" "profile" $cmd "icon" nil) (dict "type" "profile" "profile" $winps "icon" nil) -}}
-{{- $menu = append $menu (dict "type" "folder" "name" "Legacy" "inline" "never" "allowEmpty" false "icon" nil "entries" $legacy) -}}
+{{- $more := list (dict "type" "profile" "profile" $cmd "icon" nil) (dict "type" "profile" "profile" $winps "icon" nil) -}}
+{{- $menu = append $menu (dict "type" "folder" "name" "More" "inline" "never" "allowEmpty" false "icon" nil "entries" $more) -}}
 {{- $s = set $s "newTabMenu" $menu -}}
 
 {{- /* Gruvbox Dark, replacing any older copy. */ -}}
