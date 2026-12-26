@@ -1,3 +1,7 @@
+[env]
+# herdr on Windows defaults to %APPDATA%\herdr\config.toml. Use the same file as on Linux.
+HERDR_CONFIG_PATH = '{{ env.USERPROFILE }}\.config\herdr\config.toml'
+
 [tools]
 # WiX 6 and later have a different license. Keep the extension versions in step with WiX.
 "dotnet:wix" = { version = "5", postinstall = "wix extension add -g WixToolset.UI.wixext/5.0.2 && wix extension add -g WixToolset.Util.wixext/5.0.2" }
