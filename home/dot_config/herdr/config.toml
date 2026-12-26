@@ -103,4 +103,4 @@ status_indicators = "dots"
 version_check = false
 
 [ui.toast]
-delivery = "system"
+delivery = "off"
