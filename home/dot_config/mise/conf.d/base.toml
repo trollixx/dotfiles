@@ -1,0 +1,10 @@
+[tools]
+gh = "latest"
+git-cliff = "latest"
+herdr = "latest"
+jq = "latest"
+just = "latest"
+micro = "latest"
+python = "latest"
+rust = "latest"
+vale = "latest"

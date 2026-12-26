@@ -4,6 +4,11 @@
 # Windows-only
 AppData/
 .chezmoiscripts/windows/**
+.config/mise/conf.d/windows.toml
+{{- end }}
+
+{{- if eq .profile "work" }}
+.config/mise/conf.d/ai.toml
 {{- end }}
 
 {{- if not (lookPath "pwsh") }}

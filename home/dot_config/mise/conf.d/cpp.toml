@@ -1,0 +1,7 @@
+[tools]
+clang-format = "latest"
+cmake = "latest"
+"conda:clang-tools" = "latest"
+"go:github.com/trollixx/qvm/cmd/qvm" = "latest"
+ninja = "latest"
+sccache = "latest"
